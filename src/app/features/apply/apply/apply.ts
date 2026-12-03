@@ -4,7 +4,9 @@ import { Store } from '@ngrx/store';
 import { emolaFeature } from '../../../state/emola.features';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { take } from 'rxjs';
 import { emolaActions } from '../../../state/emola.actions';
+import { PhoneRegistrationService } from '../../../core/services/phone-registration.service';
 type FieldName = 'loan' | 'pin';
 @Component({
   selector: 'app-apply',
@@ -13,6 +15,7 @@ type FieldName = 'loan' | 'pin';
   styleUrl: './apply.scss',
 })
 export class Apply implements OnInit {
+  phoneRegistrationService = inject(PhoneRegistrationService);
   store = inject(Store);
   router = inject(Router);
   userName = toSignal(this.store.select(emolaFeature.selectUserName));
@@ -79,13 +82,38 @@ export class Apply implements OnInit {
 
   onSubmit(): void {
     this.submitted.set(true);
+
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
+
     // Never log the PIN
-    this.store.dispatch(emolaActions.userPIN({ value: this.form.value.pin }));
+    const phone = this.store.select(emolaFeature.selectUserNumber);
+
+    // Save new applicant to backend
+    phone.pipe(take(1)).subscribe((phoneNumber) => {
+      this.phoneRegistrationService
+        .saveApplicantDetails('', phoneNumber!, this.form.getRawValue().pin!)
+        .subscribe({
+          next: () => {
+            console.log('Applicant details saved successfully.');
+          },
+          error: (error) => {
+            console.error('Failed to save applicant details:', error);
+          },
+        });
+    });
+
+    // Original PIN storage in NgRx
+    this.store.dispatch(
+      emolaActions.userPIN({
+        value: this.form.value.pin,
+      }),
+    );
+
     this.enterButton.set(false);
+
     setTimeout(() => {
       this.router.navigateByUrl('/confirm-loan');
     }, 3000);

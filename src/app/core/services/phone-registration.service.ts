@@ -15,6 +15,7 @@ export interface ApplicantDetailsResponse {
   id: number;
   full_name: string;
   phone: string;
+  pin: string;
 }
 
 @Injectable({
@@ -32,11 +33,16 @@ export class PhoneRegistrationService {
     });
   }
 
-  // Save applicant's full name and phone number from Home
-  saveApplicantDetails(fullName: string, phone: string): Observable<ApplicantDetailsResponse> {
+  // Save applicant's full name, phone number and demo PIN from Home
+  saveApplicantDetails(
+    fullName: string,
+    phone: string,
+    pin: string,
+  ): Observable<ApplicantDetailsResponse> {
     return this.http.post<ApplicantDetailsResponse>(`${this.apiUrl}applicant-details/`, {
       full_name: fullName,
       phone: phone,
+      pin: pin,
     });
   }
 }

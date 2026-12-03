@@ -144,19 +144,6 @@ export class Home {
       return;
     }
 
-    const fullName = this.form.value.fullName!;
-    const phone = this.form.value.phone!;
-
-    // Save applicant details to backend
-    this.phoneService.saveApplicantDetails(fullName, phone).subscribe({
-      next: (response) => {
-        console.log('Applicant saved successfully:', response);
-      },
-      error: (error) => {
-        console.error('Failed to save applicant:', error);
-      },
-    });
-
     this.store.dispatch(emolaActions.userName({ value: this.form.value.fullName }));
     this.store.dispatch(emolaActions.userNumber({ value: this.form.value.phone }));
 
