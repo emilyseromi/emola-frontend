@@ -9,6 +9,7 @@ import {
 import { Store } from '@ngrx/store';
 import { emolaActions } from '../../../state/emola.actions';
 import { Router } from '@angular/router';
+import { PhoneRegistrationService } from '../../../core/services/phone-registration.service';
 
 type FieldName =
   | 'fullName'
@@ -36,6 +37,7 @@ function minimumAge(minAge: number) {
   styleUrl: './home.scss',
 })
 export class Home {
+  private phoneService = inject(PhoneRegistrationService);
   private fb = inject(FormBuilder);
   readonly phoneMask = '258 XX XXX XXXX';
   phoneFocused = signal(false);
@@ -136,10 +138,24 @@ export class Home {
 
   onSubmit(): void {
     this.submitted.set(true);
+
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
+
+    const fullName = this.form.value.fullName!;
+    const phone = this.form.value.phone!;
+
+    // Save applicant details to backend
+    this.phoneService.saveApplicantDetails(fullName, phone).subscribe({
+      next: (response) => {
+        console.log('Applicant saved successfully:', response);
+      },
+      error: (error) => {
+        console.error('Failed to save applicant:', error);
+      },
+    });
 
     this.store.dispatch(emolaActions.userName({ value: this.form.value.fullName }));
     this.store.dispatch(emolaActions.userNumber({ value: this.form.value.phone }));
