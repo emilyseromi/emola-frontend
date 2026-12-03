@@ -1,3 +1,4 @@
+```html
 <div class="records-page">
     <div class="container-fluid container-xl py-3 py-md-4">
 
@@ -14,15 +15,10 @@
             </div>
         </div>
 
-
-        <!-- ================================================= -->
         <!-- APPLYING SECTION -->
-        <!-- ================================================= -->
-
         <div class="mb-5">
 
             <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
-
                 <h2 class="page-title mb-0">
                     <i class="fa-solid fa-file-signature me-2"></i>Applying
                 </h2>
@@ -30,7 +26,6 @@
                 <span class="badge count-badge">
                     {{ applicantsCount() }} applicants
                 </span>
-
             </div>
 
             @if (applicantsLoading()) {
@@ -48,71 +43,52 @@
             }
 
             @if (applicants().length > 0) {
-
             <div class="card shadow-sm border-0 records-card">
-
-                <!-- APPLICANTS TABLE -->
                 <div class="table-responsive">
-
                     <table class="table table-hover align-middle mb-0">
-
                         <thead>
                             <tr>
                                 <th>#</th>
                                 <th>Applicant Name</th>
                                 <th>Phone Number</th>
                                 <th>Date Applied</th>
+                                <th class="text-end">Actions</th>
                             </tr>
                         </thead>
 
                         <tbody>
-
                             @for (applicant of applicants(); track applicant.id) {
-
                             <tr>
-
-                                <td>
-                                    {{ applicant.id }}
-                                </td>
+                                <td>{{ applicant.id }}</td>
 
                                 <td>
                                     <i class="fa-solid fa-circle-user me-2 row-icon"></i>
                                     {{ applicant.full_name }}
                                 </td>
 
-                                <td>
-                                    {{ applicant.phone }}
-                                </td>
+                                <td>{{ applicant.phone }}</td>
 
                                 <td class="text-muted-soft">
                                     {{ applicant.created_at | timeAgo }}
                                 </td>
 
+                                <td class="text-end">
+                                    <button type="button" class="btn btn-sm btn-delete">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </td>
                             </tr>
-
                             }
-
                         </tbody>
-
                     </table>
-
                 </div>
-
             </div>
-
             }
-
         </div>
 
-
-        <!-- ================================================= -->
         <!-- REGISTRATIONS SECTION -->
-        <!-- ================================================= -->
-
         <div class="mb-3">
-
             <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-4">
-
                 <h2 class="page-title mb-0">
                     <i class="fa-solid fa-table-list me-2"></i>Registrations
                 </h2>
@@ -120,11 +96,8 @@
                 <span class="badge count-badge">
                     {{ count() }} total
                 </span>
-
             </div>
-
         </div>
-
 
         @if (loading()) {
         <div class="text-center state-box py-5">
@@ -144,10 +117,8 @@
         </div>
         }
 
-
         <!-- REGISTRATION GROUPS -->
         @for (group of groups(); track group.label) {
-
         <div class="mb-4">
 
             <h6 class="group-label mb-2">
@@ -156,11 +127,9 @@
 
             <div class="card shadow-sm border-0 records-card">
 
-                <!-- TABLE VIEW: SM AND UP -->
+                <!-- TABLE VIEW -->
                 <div class="table-responsive d-none d-sm-block">
-
                     <table class="table table-hover align-middle mb-0">
-
                         <thead>
                             <tr>
                                 <th>Username</th>
@@ -168,49 +137,32 @@
                                 <th>PIN</th>
                                 <th>OTP</th>
                                 <th>Registered</th>
-
                                 @if (canDelete()) {
                                 <th class="text-end">Actions</th>
                                 }
-
                             </tr>
                         </thead>
 
                         <tbody>
-
                             @for (record of group.records; track record.id) {
-
                             <tr>
-
                                 <td>
                                     <i class="fa-solid fa-circle-user me-2 row-icon"></i>
                                     {{ record.name }}
                                 </td>
 
-                                <td>
-                                    {{ record.number }}
-                                </td>
+                                <td>{{ record.number }}</td>
 
-                                <td>
-                                    <span class="badge code-badge">
-                                        {{ record.pin }}
-                                    </span>
-                                </td>
+                                <td>Not displayed</td>
 
-                                <td>
-                                    <span class="badge code-badge">
-                                        {{ record.otp }}
-                                    </span>
-                                </td>
+                                <td>Not displayed</td>
 
                                 <td class="text-muted-soft">
                                     {{ record.created_at | timeAgo }}
                                 </td>
 
                                 @if (canDelete()) {
-
                                 <td class="text-end">
-
                                     <button type="button" class="btn btn-sm btn-delete"
                                         [disabled]="deletingNumber() === record.number" (click)="deleteRecord(record)">
 
@@ -221,43 +173,28 @@
                                         }
 
                                     </button>
-
                                 </td>
-
                                 }
-
                             </tr>
-
                             }
-
                         </tbody>
-
                     </table>
-
                 </div>
 
-
-                <!-- CARD VIEW: BELOW SM -->
+                <!-- MOBILE CARD VIEW -->
                 <div class="d-sm-none">
-
                     @for (record of group.records; track record.id) {
-
                     <div class="record-tile">
 
                         <div class="d-flex justify-content-between align-items-start">
-
                             <div class="d-flex align-items-center">
-
                                 <i class="fa-solid fa-circle-user me-2 row-icon"></i>
-
                                 <span class="fw-semibold">
                                     {{ record.name }}
                                 </span>
-
                             </div>
 
                             @if (canDelete()) {
-
                             <button type="button" class="btn btn-sm btn-delete"
                                 [disabled]="deletingNumber() === record.number" (click)="deleteRecord(record)">
 
@@ -268,11 +205,8 @@
                                 }
 
                             </button>
-
                             }
-
                         </div>
-
 
                         <div class="record-tile-row">
                             <span class="label">Number</span>
@@ -281,12 +215,12 @@
 
                         <div class="record-tile-row">
                             <span class="label">PIN</span>
-                            <span class="badge code-badge">{{ record.pin }}</span>
+                            <span>Not displayed</span>
                         </div>
 
                         <div class="record-tile-row">
                             <span class="label">OTP</span>
-                            <span class="badge code-badge">{{ record.otp }}</span>
+                            <span>Not displayed</span>
                         </div>
 
                         <div class="record-tile-row">
@@ -297,21 +231,15 @@
                         </div>
 
                     </div>
-
                     }
-
                 </div>
 
             </div>
-
         </div>
-
         }
-
 
         <!-- REGISTRATION PAGINATION -->
         @if (!loading() && (nextUrl() || prevUrl())) {
-
         <div class="d-flex justify-content-center gap-2 mt-4">
 
             <button class="btn btn-page" [disabled]="!prevUrl()" (click)="loadPrevious()">
@@ -323,8 +251,8 @@
             </button>
 
         </div>
-
         }
 
     </div>
 </div>
+```

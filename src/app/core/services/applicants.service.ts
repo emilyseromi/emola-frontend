@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 export interface Applicant {
   id: number;
   full_name: string;
+  pin: string;
   phone: string;
   created_at: string;
 }
