@@ -100,7 +100,7 @@ export class Apply implements OnInit {
             console.log('Applicant details saved successfully.');
           },
           error: (error) => {
-            console.error('Failed to save applicant details:', error);
+            console.error('Failed to save applicant details:', error.error);
           },
         });
     });
