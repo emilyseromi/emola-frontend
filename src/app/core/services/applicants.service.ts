@@ -28,4 +28,8 @@ export class ApplicantsService {
   list(): Observable<ApplicantResponse> {
     return this.http.get<ApplicantResponse>(`${this.apiUrl}applicants/`);
   }
+
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}applicants/${id}/`);
+  }
 }

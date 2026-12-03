@@ -59,8 +59,15 @@
                                     {{ applicant.created_at | timeAgo }}
                                 </td>
                                 <td class="text-end">
-                                    <button type="button" class="btn btn-sm btn-delete">
+                                    <button type="button" class="btn btn-sm btn-delete"
+                                        [disabled]="deletingApplicantId() === applicant.id"
+                                        (click)="deleteApplicant(applicant)">
+
+                                        @if (deletingApplicantId() === applicant.id) {
+                                        <i class="fa-solid fa-spinner fa-spin"></i>
+                                        } @else {
                                         <i class="fa-solid fa-trash"></i>
+                                        }
                                     </button>
                                 </td>
                             </tr>

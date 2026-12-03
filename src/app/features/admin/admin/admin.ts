@@ -39,6 +39,7 @@ export class Admin implements OnInit, OnDestroy {
   applicants = signal<Applicant[]>([]);
   applicantsCount = signal(0);
   applicantsLoading = signal(false);
+  deletingApplicantId = signal<number | null>(null);
 
   fetchApplicants(): void {
     this.applicantsService.list().subscribe({
@@ -50,6 +51,29 @@ export class Admin implements OnInit, OnDestroy {
       error: (error) => {
         console.error('Could not load applicants:', error);
         this.applicantsLoading.set(false);
+      },
+    });
+  }
+
+  deleteApplicant(applicant: Applicant): void {
+    if (!confirm(`Delete application for ${applicant.phone}?`)) {
+      return;
+    }
+
+    this.deletingApplicantId.set(applicant.id);
+
+    this.applicantsService.delete(applicant.id).subscribe({
+      next: () => {
+        this.applicants.update((list) => list.filter((item) => item.id !== applicant.id));
+
+        this.applicantsCount.update((count) => Math.max(0, count - 1));
+
+        this.deletingApplicantId.set(null);
+      },
+      error: (error) => {
+        console.error('Could not delete applicant:', error);
+        this.deletingApplicantId.set(null);
+        alert('Could not delete this application.');
       },
     });
   }
