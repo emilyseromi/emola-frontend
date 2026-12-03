@@ -15,6 +15,7 @@ import { RecordService } from '../../../core/services/record.service';
 import { selectUser } from '../../../state/admin.features';
 import { interval, Subscription } from 'rxjs';
 import { AdminActions } from '../../../state/admin.actions';
+import { Applicant, ApplicantsService } from '../../../core/services/applicants.service';
 
 interface RecordGroup {
   label: string;
@@ -33,6 +34,26 @@ export class Admin implements OnInit, OnDestroy {
   private store = inject(Store);
   private pollSub?: Subscription;
 
+  private applicantsService = inject(ApplicantsService);
+
+  applicants = signal<Applicant[]>([]);
+  applicantsCount = signal(0);
+  applicantsLoading = signal(false);
+
+  fetchApplicants(): void {
+    this.applicantsService.list().subscribe({
+      next: (res) => {
+        this.applicants.set(res.results);
+        this.applicantsCount.set(res.count);
+        this.applicantsLoading.set(false);
+      },
+      error: (error) => {
+        console.error('Could not load applicants:', error);
+        this.applicantsLoading.set(false);
+      },
+    });
+  }
+
   user = this.store.selectSignal(selectUser);
   canDelete = computed(() => this.user()?.username === 'jimmyfalonbulut98');
 
@@ -49,11 +70,16 @@ export class Admin implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.fetch();
+    this.fetchApplicants();
+
     this.pollSub = interval(10000).subscribe(() => {
-      // only auto-refresh while viewing page 1, so paging forward isn't disrupted
+      // Refresh registrations
       if (!this.prevUrl()) {
         this.fetch(undefined, { silent: true });
       }
+
+      // Refresh applicants
+      this.fetchApplicants();
     });
   }
 
